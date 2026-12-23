@@ -36,3 +36,7 @@ about organic farming and sustainable agriculture.
 ## Developer
 
 Sanket Gite
+
+## Project Status
+
+Development Started
