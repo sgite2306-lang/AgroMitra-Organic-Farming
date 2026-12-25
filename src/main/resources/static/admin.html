@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admin Dashboard – AgroMitra</title>
+    <link rel="icon" type="image/svg+xml" href="/assets/images/logo.svg">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="/css/variables.css">
+    <link rel="stylesheet" href="/css/base.css">
+    <link rel="stylesheet" href="/css/components.css">
+    <link rel="stylesheet" href="/css/admin.css">
+</head>
+<body>
+    <header id="site-header" class="site-header"></header>
+
+    <main class="container admin-shell">
+        <div class="admin-header">
+            <div>
+                <h1>Admin Dashboard</h1>
+                <p>Create, edit, and maintain AgroMitra's live MySQL organic farming knowledge base.</p>
+            </div>
+            <div class="admin-user-bar">
+                <span id="admin-greeting" class="badge">Checking session...</span>
+                <button type="button" id="change-password-btn" class="btn btn-secondary btn-sm">Change Password</button>
+                <button type="button" id="logout-btn" class="btn btn-secondary btn-sm">Sign Out</button>
+            </div>
+        </div>
+
+        <section class="kpi-grid" aria-label="Module record counts">
+            <div class="kpi-card">
+                <span>Organic Fertilizers</span>
+                <strong id="kpi-fertilizers">—</strong>
+            </div>
+            <div class="kpi-card">
+                <span>Natural Pest Controls</span>
+                <strong id="kpi-pests">—</strong>
+            </div>
+            <div class="kpi-card">
+                <span>Sustainable Techniques</span>
+                <strong id="kpi-techniques">—</strong>
+            </div>
+            <div class="kpi-card">
+                <span>Crop Guides</span>
+                <strong id="kpi-crops">—</strong>
+            </div>
+        </section>
+
+        <section class="admin-panel">
+            <div class="admin-tabs" role="tablist">
+                <button type="button" class="admin-tab active" data-module="fertilizers">Organic Fertilizers</button>
+                <button type="button" class="admin-tab" data-module="pest-controls">Pest Control</button>
+                <button type="button" class="admin-tab" data-module="techniques">Techniques</button>
+                <button type="button" class="admin-tab" data-module="crops">Crop Guidance</button>
+            </div>
+
+            <div class="admin-toolbar">
+                <input id="admin-search" type="search" class="form-control" placeholder="Filter records in this table...">
+                <button type="button" id="add-record-btn" class="btn btn-primary">+ Add Record</button>
+            </div>
+
+            <div class="table-scroll">
+                <table class="data-table">
+                    <thead id="table-head"></thead>
+                    <tbody id="table-body">
+                        <tr><td class="empty-row">Loading dashboard data...</td></tr>
+                    </tbody>
+                </table>
+            </div>
+        </section>
+    </main>
+
+    <!-- Reusable Create/Edit Modal -->
+    <dialog id="crud-modal" class="app-modal">
+        <div class="modal-header">
+            <div>
+                <h2 id="crud-modal-title">Add Record</h2>
+                <p id="crud-modal-subtitle" style="margin:0; font-size:0.88rem; color:var(--text-secondary);"></p>
+            </div>
+            <button type="button" id="crud-close-btn" class="modal-close" aria-label="Close modal">&times;</button>
+        </div>
+        <form id="crud-form">
+            <div class="modal-body">
+                <div id="crud-form-error" class="form-error" hidden></div>
+                <div id="crud-fields" class="form-grid-2"></div>
+            </div>
+            <div class="modal-footer">
+                <button type="button" id="crud-cancel-btn" class="btn btn-secondary">Cancel</button>
+                <button type="submit" id="crud-save-btn" class="btn btn-primary">Save Record</button>
+            </div>
+        </form>
+    </dialog>
+
+    <!-- Confirm Delete Modal -->
+    <dialog id="delete-modal" class="app-modal" style="max-width: 440px;">
+        <div class="modal-header">
+            <div>
+                <h2>Confirm Deletion</h2>
+            </div>
+            <button type="button" id="delete-close-btn" class="modal-close" aria-label="Close dialog">&times;</button>
+        </div>
+        <div class="modal-body">
+            <p id="delete-message" style="margin-bottom: 0;"></p>
+        </div>
+        <div class="modal-footer">
+            <button type="button" id="delete-cancel-btn" class="btn btn-secondary">Cancel</button>
+            <button type="button" id="delete-confirm-btn" class="btn btn-danger">Delete</button>
+        </div>
+    </dialog>
+
+    <!-- Change Password Modal -->
+    <dialog id="password-modal" class="app-modal" style="max-width: 460px;">
+        <div class="modal-header">
+            <div>
+                <h2>Change Admin Password</h2>
+                <p style="margin:0; font-size:0.88rem; color:var(--text-secondary);">Minimum 10 characters; rotates your active session.</p>
+            </div>
+            <button type="button" id="password-close-btn" class="modal-close" aria-label="Close dialog">&times;</button>
+        </div>
+        <form id="password-form">
+            <div class="modal-body">
+                <div id="password-error" class="form-error" hidden></div>
+                <div class="form-group">
+                    <label for="pw-current">Current Password</label>
+                    <input id="pw-current" type="password" class="form-control" autocomplete="current-password" required>
+                </div>
+                <div class="form-group">
+                    <label for="pw-new">New Password</label>
+                    <input id="pw-new" type="password" class="form-control" minlength="10" maxlength="120" autocomplete="new-password" required>
+                </div>
+                <div class="form-group" style="margin-bottom:0;">
+                    <label for="pw-confirm">Confirm New Password</label>
+                    <input id="pw-confirm" type="password" class="form-control" minlength="10" maxlength="120" autocomplete="new-password" required>
+                </div>
+            </div>
+            <div class="modal-footer">
+                <button type="button" id="password-cancel-btn" class="btn btn-secondary">Cancel</button>
+                <button type="submit" id="password-save-btn" class="btn btn-primary">Update Password</button>
+            </div>
+        </form>
+    </dialog>
+
+    <footer id="site-footer" class="site-footer"></footer>
+
+    <script type="module" src="/js/admin.js"></script>
+</body>
+</html>

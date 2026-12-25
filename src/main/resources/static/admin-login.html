@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admin Login – AgroMitra</title>
+    <link rel="icon" type="image/svg+xml" href="/assets/images/logo.svg">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="/css/variables.css">
+    <link rel="stylesheet" href="/css/base.css">
+    <link rel="stylesheet" href="/css/components.css">
+    <link rel="stylesheet" href="/css/admin.css">
+</head>
+<body>
+    <header id="site-header" class="site-header"></header>
+
+    <main class="auth-wrapper">
+        <div class="auth-card">
+            <a href="/" class="brand">
+                <img src="/assets/images/logo.svg" alt="AgroMitra logo">
+                <span>AgroMitra<small>Admin Portal</small></span>
+            </a>
+            <h1>Administrator Sign In</h1>
+            <p>Sign in to manage organic fertilizers, pest control guides, sustainable techniques, and crop guidance records.</p>
+
+            <div id="login-error" class="form-error" hidden></div>
+
+            <form id="login-form">
+                <div class="form-group">
+                    <label for="username">Username</label>
+                    <input id="username" name="username" type="text" class="form-control" autocomplete="username" required>
+                </div>
+                <div class="form-group">
+                    <label for="password">Password</label>
+                    <input id="password" name="password" type="password" class="form-control" autocomplete="current-password" required>
+                </div>
+                <button type="submit" id="login-submit" class="btn btn-primary" style="width: 100%; margin-top: 0.5rem;">
+                    Sign In to Dashboard
+                </button>
+            </form>
+
+            <div class="auth-note">
+                <strong>First-time setup:</strong> Initial administrator credentials must be supplied via <code>ADMIN_USERNAME</code> and <code>ADMIN_PASSWORD</code> environment variables (or <code>application-local.properties</code>). No default password is built in.
+            </div>
+        </div>
+    </main>
+
+    <footer id="site-footer" class="site-footer"></footer>
+
+    <script type="module" src="/js/admin-login.js"></script>
+</body>
+</html>

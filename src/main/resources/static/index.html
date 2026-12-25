@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AgroMitra – Organic Farming Guidance System</title>
+    <link rel="icon" type="image/svg+xml" href="/assets/images/logo.svg">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="/css/variables.css">
+    <link rel="stylesheet" href="/css/base.css">
+    <link rel="stylesheet" href="/css/components.css">
+</head>
+<body>
+    <header id="site-header" class="site-header"></header>
+
+    <main>
+        <section class="hero">
+            <div class="container hero-grid">
+                <div>
+                    <span class="hero-badge">100% Organic &bull; Science-Backed &bull; Farmer-First</span>
+                    <h1>Grow Healthy Crops Naturally with AgroMitra</h1>
+                    <p>Practical guidance on organic fertilizers, biological pest control, sustainable farming techniques, and season-wise crop management—built for modern eco-conscious farmers.</p>
+                    <form id="home-search-form" class="hero-search" role="search">
+                        <label for="home-search-input" class="sr-only">Search farming guides</label>
+                        <input id="home-search-input" type="search" name="q" placeholder="Search fertilizers, pests, crops..." required>
+                        <button type="submit" class="btn btn-primary">Search Guides</button>
+                    </form>
+                    <div class="hero-quick-links">
+                        <span>Popular:</span>
+                        <a class="hero-chip" href="/search.html?q=Vermicompost">Vermicompost</a>
+                        <a class="hero-chip" href="/search.html?q=Neem">Neem</a>
+                        <a class="hero-chip" href="/search.html?q=Tomato">Tomato</a>
+                        <a class="hero-chip" href="/search.html?q=Drip">Drip Irrigation</a>
+                    </div>
+                </div>
+
+                <aside class="hero-panel" aria-label="Knowledge Base Statistics">
+                    <h3>Live Knowledge Base</h3>
+                    <div class="hero-stat-list">
+                        <div class="hero-stat">
+                            <strong id="stat-fertilizers">—</strong>
+                            <span>Organic Fertilizers</span>
+                        </div>
+                        <div class="hero-stat">
+                            <strong id="stat-pests">—</strong>
+                            <span>Pest Controls</span>
+                        </div>
+                        <div class="hero-stat">
+                            <strong id="stat-techniques">—</strong>
+                            <span>Techniques</span>
+                        </div>
+                        <div class="hero-stat">
+                            <strong id="stat-crops">—</strong>
+                            <span>Crop Guides</span>
+                        </div>
+                    </div>
+                </aside>
+            </div>
+        </section>
+
+        <section class="section">
+            <div class="container">
+                <div class="section-header">
+                    <div>
+                        <h2>Explore Core Modules</h2>
+                        <p>Navigate practical, chemical-free agricultural guidance organized around real farm workflows.</p>
+                    </div>
+                </div>
+                <div class="grid-4">
+                    <a class="module-card" href="/fertilizers.html">
+                        <div class="module-icon" aria-hidden="true">&#127793;</div>
+                        <h3>Organic Fertilizers</h3>
+                        <p>Preparation steps, ingredients, dosage rates, and soil benefits for compost, liquid manures, and biofertilizers.</p>
+                        <span class="module-count" id="mod-count-fertilizers">Browse guides &rarr;</span>
+                    </a>
+                    <a class="module-card" href="/pest-control.html">
+                        <div class="module-icon" aria-hidden="true">&#128737;</div>
+                        <h3>Natural Pest Control</h3>
+                        <p>Botanical sprays, beneficial predators, cultural practices, and physical traps with clear safety precautions.</p>
+                        <span class="module-count" id="mod-count-pests">Browse guides &rarr;</span>
+                    </a>
+                    <a class="module-card" href="/techniques.html">
+                        <div class="module-icon" aria-hidden="true">&#9851;</div>
+                        <h3>Sustainable Techniques</h3>
+                        <p>Step-by-step guides for drip irrigation, organic mulching, crop rotation, intercropping, and soil health.</p>
+                        <span class="module-count" id="mod-count-techniques">Browse guides &rarr;</span>
+                    </a>
+                    <a class="module-card" href="/crops.html">
+                        <div class="module-icon" aria-hidden="true">&#127806;</div>
+                        <h3>Crop Guidance</h3>
+                        <p>Season-wise organic nutrient plans, spacing, water needs, harvest timing, and linked natural recommendations.</p>
+                        <span class="module-count" id="mod-count-crops">Browse guides &rarr;</span>
+                    </a>
+                </div>
+            </div>
+        </section>
+
+        <section class="section section-alt">
+            <div class="container">
+                <div class="section-header">
+                    <div>
+                        <h2>Featured Crop Guidance</h2>
+                        <p>Seasonal organic cultivation plans paired with recommended fertilizers and pest protection.</p>
+                    </div>
+                    <a href="/crops.html" class="btn btn-secondary btn-sm">View All Crops</a>
+                </div>
+                <div id="featured-crops" class="grid-4">
+                    <div class="state-box">Loading featured crop guides...</div>
+                </div>
+            </div>
+        </section>
+
+        <section class="section">
+            <div class="container">
+                <div class="section-header">
+                    <div>
+                        <h2>Featured Organic Fertilizers</h2>
+                        <p>Natural nutrition boosters to rebuild living soil fertility without synthetic chemicals.</p>
+                    </div>
+                    <a href="/fertilizers.html" class="btn btn-secondary btn-sm">View All Fertilizers</a>
+                </div>
+                <div id="featured-fertilizers" class="grid-3">
+                    <div class="state-box">Loading featured fertilizers...</div>
+                </div>
+            </div>
+        </section>
+
+        <section class="section section-alt">
+            <div class="container">
+                <div class="section-header">
+                    <div>
+                        <h2>Featured Pest Control &amp; Techniques</h2>
+                        <p>Low-cost biological protection and water-smart farming practices ready for the field.</p>
+                    </div>
+                    <a href="/pest-control.html" class="btn btn-secondary btn-sm">Explore Protection</a>
+                </div>
+                <div id="featured-practices" class="grid-3">
+                    <div class="state-box">Loading featured practices...</div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer id="site-footer" class="site-footer"></footer>
+
+    <script type="module" src="/js/home.js"></script>
+</body>
+</html>

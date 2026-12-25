@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Search Guides – AgroMitra</title>
+    <link rel="icon" type="image/svg+xml" href="/assets/images/logo.svg">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="/css/variables.css">
+    <link rel="stylesheet" href="/css/base.css">
+    <link rel="stylesheet" href="/css/components.css">
+</head>
+<body>
+    <header id="site-header" class="site-header"></header>
+
+    <main>
+        <section class="page-hero">
+            <div class="container">
+                <h1>Search Knowledge Base</h1>
+                <p>Search across organic fertilizers, natural pest controls, sustainable techniques, and crop guides in one place.</p>
+            </div>
+        </section>
+
+        <section class="container">
+            <form id="global-search-form" class="filter-bar">
+                <div class="search-input-wrap">
+                    <label for="global-search-input" class="sr-only">Search keyword</label>
+                    <input id="global-search-input" type="search" class="form-control" placeholder="Try 'neem', 'aphids', 'rice', 'compost', or 'drip'...">
+                </div>
+                <button type="submit" class="btn btn-primary">Search</button>
+                <button type="button" id="clear-search-btn" class="btn btn-secondary">Show All</button>
+            </form>
+
+            <div class="tab-bar" role="tablist" aria-label="Filter search results by module">
+                <button type="button" class="tab-btn active" data-type="all">All</button>
+                <button type="button" class="tab-btn" data-type="fertilizer">Fertilizers</button>
+                <button type="button" class="tab-btn" data-type="pest">Pest Control</button>
+                <button type="button" class="tab-btn" data-type="technique">Techniques</button>
+                <button type="button" class="tab-btn" data-type="crop">Crops</button>
+            </div>
+
+            <div id="search-summary" style="margin-bottom: 1.25rem; color: var(--text-secondary); font-weight: 600;"></div>
+            <div id="search-results" class="grid-3" style="margin-bottom: 3rem;">
+                <div class="state-box">Enter a keyword or browse all organic farming guides.</div>
+            </div>
+        </section>
+    </main>
+
+    <footer id="site-footer" class="site-footer"></footer>
+
+    <script type="module" src="/js/search.js"></script>
+</body>
+</html>

@@ -1,0 +1,48 @@
+:root {
+    /* Green & White Agricultural Palette */
+    --green-950: #0f2c20;
+    --green-900: #1b4332;
+    --green-800: #245740;
+    --green-700: #2d6a4f;
+    --green-600: #40916c;
+    --green-500: #52b788;
+    --green-300: #95d5b2;
+    --green-100: #d8f3dc;
+    --green-50: #f1f8f4;
+
+    /* Neutral Surfaces */
+    --white: #ffffff;
+    --surface: #f7faf8;
+    --border: #d9e5dd;
+    --border-strong: #bfd2c6;
+    --text-primary: #1a2821;
+    --text-secondary: #4a5d53;
+    --text-muted: #6c8075;
+
+    /* Semantic Colors */
+    --amber-bg: #fff8eb;
+    --amber-border: #f5d38f;
+    --amber-text: #92400e;
+    --danger: #b91c1c;
+    --danger-bg: #fef2f2;
+    --success: #15803d;
+    --success-bg: #ecfdf3;
+
+    /* Typography */
+    --font-sans: 'Plus Jakarta Sans', 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+
+    /* Spacing & Radii */
+    --container-max: 1200px;
+    --radius-sm: 8px;
+    --radius-md: 12px;
+    --radius-lg: 18px;
+    --radius-full: 999px;
+
+    /* Elevation */
+    --shadow-sm: 0 2px 8px rgba(27, 67, 50, 0.06);
+    --shadow-md: 0 10px 28px rgba(27, 67, 50, 0.09);
+    --shadow-lg: 0 18px 44px rgba(15, 44, 32, 0.14);
+
+    /* Motion */
+    --transition: 0.2s ease;
+}

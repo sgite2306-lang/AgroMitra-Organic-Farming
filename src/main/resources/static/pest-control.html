@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Natural Pest Control – AgroMitra</title>
+    <link rel="icon" type="image/svg+xml" href="/assets/images/logo.svg">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="/css/variables.css">
+    <link rel="stylesheet" href="/css/base.css">
+    <link rel="stylesheet" href="/css/components.css">
+</head>
+<body>
+    <header id="site-header" class="site-header"></header>
+
+    <main>
+        <section class="page-hero">
+            <div class="container">
+                <h1>Natural Pest Control</h1>
+                <p>Protect crops safely using botanical sprays, biological parasitoids, cultural trap crops, and non-toxic physical traps.</p>
+            </div>
+        </section>
+
+        <section class="container">
+            <form id="filter-form" class="filter-bar">
+                <div class="search-input-wrap">
+                    <label for="search-input" class="sr-only">Search pest control methods</label>
+                    <input id="search-input" type="search" class="form-control" placeholder="Search by method, target pest (aphids, borer), or ingredient...">
+                </div>
+                <label for="category-filter" class="sr-only">Filter by category</label>
+                <select id="category-filter" class="form-control">
+                    <option value="">All Categories</option>
+                    <option value="Botanical">Botanical</option>
+                    <option value="Biological">Biological</option>
+                    <option value="Cultural">Cultural</option>
+                    <option value="Physical Trap">Physical Trap</option>
+                </select>
+                <button type="submit" class="btn btn-primary">Apply</button>
+                <button type="button" id="reset-btn" class="btn btn-secondary">Reset</button>
+            </form>
+
+            <div id="results-count" style="margin-bottom: 1rem; color: var(--text-secondary); font-weight: 600;"></div>
+            <div id="pest-grid" class="grid-3" style="margin-bottom: 3rem;">
+                <div class="state-box">Loading natural pest control guides...</div>
+            </div>
+        </section>
+    </main>
+
+    <footer id="site-footer" class="site-footer"></footer>
+
+    <script type="module" src="/js/pest-control.js"></script>
+</body>
+</html>
